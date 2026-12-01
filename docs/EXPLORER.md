@@ -138,6 +138,7 @@ The **Map** draws one marker per **site**: the Vaier server and each fixed-line 
 - Each site's line to the Vaier server is dashed red when its tunnel is down.
 - Click a site to list its machines.
 - Blocked addresses show as red pings; see [Security](#security).
+- Small dots are the Wi-Fi networks the household's phones know; hover or click one for its name, and its site when it is one of yours. A network that travels, like a car's, is not drawn.
 
 Phones and laptops are never placed, and Vaier keeps no record of where anyone has been.
 
