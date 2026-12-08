@@ -22,7 +22,7 @@ Configuration and workflows beyond the basic Quick Start. If you're just getting
 - **Checks what would stop the start**: a Docker Compose older than v2.23, or TCP 80, TCP 443 or UDP 51820 already taken (it names the program holding the port). It says so instead of offering to start.
 - **Offers to start Vaier** and prints the first-run sign-in: URL, email and password.
 
-Sign-in providers and mail are set later in the console — Google or GitHub under **People → Sign-in providers** ([AUTH](AUTH.md#registering-google-or-github)), mail under **Settings**.
+Sign-in providers and mail are set later in the console — Google or GitHub under **Settings → Sign-in providers** ([AUTH](AUTH.md#registering-google-or-github)), mail under **Settings**.
 
 **Re-run on an existing install**, it asks nothing and offers **Bring Vaier up to date now?** Answer no and it only refreshes the files; `docker compose pull && docker compose up -d` then updates by hand, followed by `docker compose up -d --no-deps --force-recreate vaier-shell` if you run the shell gateway.
 

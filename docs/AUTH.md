@@ -31,7 +31,7 @@ docker compose logs vaier
 Put `sudo` in front if your user is not in the `docker` group. The [installer](ADVANCED.md#the-installer) prints the same three lines for you when run at a terminal. Open the console and press **Sign in with the first-run password**. That first sign-in makes you the admin.
 
 - The account's email is `VAIER_ADMIN_EMAIL` if set, otherwise `ACME_EMAIL`. The password is kept in `./vaier/config/first-run-password` (mode `0600`).
-- **The door closes on its own** once an **admin signs in through a new provider** added from **People → Sign-in providers** (or at once, for one added through `.env`).
+- **The door closes on its own** once an **admin signs in through a new provider** added from **Settings → Sign-in providers** (or at once, for one added through `.env`).
 - **Handing over.** Sign in with Google or GitHub under the *same* email and you stay admin. For a different address, set `VAIER_ADMIN_EMAIL` to it first.
 
 ### Registering Google or GitHub
@@ -43,8 +43,8 @@ Configure Google, GitHub, both, or neither for now. The sign-in page shows a but
 
 Then give Vaier the client id and secret, one of two ways:
 
-- **From People → Sign-in providers.** The section shows the redirect URI with a copy button, a step-by-step **How to set up** for each provider with a link to its console, and the id and secret fields. **Save** applies it in a few seconds; once set, it folds to one line with **Change**. If it fails, the working config stays and the error shows under the button. The secret is write-only and is stored in `./vaier/config/sign-in-providers.env` (mode `0600`).
-- **From `.env`.** Set `VAIER_OIDC_GOOGLE_CLIENT_ID` / `VAIER_OIDC_GOOGLE_CLIENT_SECRET` and/or `VAIER_OIDC_GITHUB_CLIENT_ID` / `VAIER_OIDC_GITHUB_CLIENT_SECRET` and run `docker compose up -d`. **`.env` wins**: People then shows that provider read-only as *set in .env*.
+- **From Settings → Sign-in providers.** The section shows the redirect URI with a copy button, a step-by-step **How to set up** for each provider with a link to its console, and the id and secret fields. **Save** applies it in a few seconds; once set, it folds to one line with **Change**. If it fails, the working config stays and the error shows under the button. The secret is write-only and is stored in `./vaier/config/sign-in-providers.env` (mode `0600`).
+- **From `.env`.** Set `VAIER_OIDC_GOOGLE_CLIENT_ID` / `VAIER_OIDC_GOOGLE_CLIENT_SECRET` and/or `VAIER_OIDC_GITHUB_CLIENT_ID` / `VAIER_OIDC_GITHUB_CLIENT_SECRET` and run `docker compose up -d`. **`.env` wins**: Settings then shows that provider read-only as *set in .env*.
 
 `install.sh` generates the stack's own secrets into `.env` for you. Missing one? `docker compose` stops with a message naming it: re-run the installer in Vaier's folder (`/docker/vaier` on a new install). It adds what is missing and never overwrites a value.
 
@@ -56,11 +56,10 @@ A CrowdSec ban on your own address does not stop you signing in: the console is 
 
 ## Access management
 
-Manage who can sign in from **People** in the navigation bar. Each identity — Google, GitHub or the first-run account — has a **role** (pending → user → admin) and free-form **access groups**. People has three parts:
+**People** in the navigation bar holds everyone the household knows — the family, a lodger, a friend who visits — and who of them can sign in. A person needs only a name; a sign-in is optional, and someone without one gets into nothing. Each sign-in — Google, GitHub or the first-run account — has a **role** (pending → user → admin) and free-form **access groups**. People has two parts:
 
 - **Waiting to be let in** — shown only while someone waits: **Let in**, **Let in as admin**, **Turn away**.
-- **Let in** — everyone with access, admins first, then users. The **…** menu offers **Make an admin** / **Make a user**, **Change groups** and **Remove access**. **Add a person** lets someone in before their first sign-in.
-- **Sign-in providers** — Google and GitHub (above).
+- **Everyone** — admins first, then users, then the people without a sign-in. The **…** menu offers **Name and home** (their name, and the houses they live in), **Make an admin** / **Make a user**, **Change groups**, **Remove access** (Vaier still knows them) and **Forget them**; for someone without a sign-in, **Give them a sign-in**. **Add a person** takes a name, the houses they live in, and — only if they are to get in — the address they will sign in with, which lets them in before their first sign-in.
 
 A first-time sign-in mails every admin (if SMTP is configured), at most once every ten minutes; a later mail says how many are waiting. At most 25 people wait at once — past that, a newcomer is turned back without being kept, so use **Add a person** for someone you expect. **Turn away** and **Remove access** stick: that person is kept out quietly — they never wait in People again and no admin is mailed when they try. To let them in later, use **Add a person** with their address.
 
