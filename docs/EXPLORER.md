@@ -140,7 +140,9 @@ The **Map** draws one marker per **site**: the Vaier server and each fixed-line 
 - Blocked addresses show as red pings; see [Security](#security).
 - Small dots are the Wi-Fi networks the household's phones know; hover or click one for its name, and its site when it is one of yours. A network that travels, like a car's, is not drawn.
 
-Phones and laptops are never placed, and Vaier keeps no record of where anyone has been.
+- Each person shows as a small chip with their name where their Vaier app last said they were; people close together share one chip. Someone without a position hangs under their house's marker; click a chip for where they are and since when. A person whose whereabouts Vaier doesn't know isn't drawn.
+
+Only admins see the Map. It shows now and nothing older: there is no trail, and Vaier keeps no record of where anyone has been. Devices themselves are never placed.
 
 ---
 
