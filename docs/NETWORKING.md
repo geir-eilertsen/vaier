@@ -143,6 +143,8 @@ Everyone with a phone is on the broker too, under `vaier/person/<id>/`: `name`; 
 
 Each house someone lives in — set under **Name and home** on People — is on the broker as `vaier/site/<id>/name`, `vaier/site/<id>/checked` (the minute Vaier last worked it out — if it stops moving, Vaier has gone quiet and your home automation should fall back to its own rules) and `vaier/site/<id>/occupancy`: `empty`, `residents`, `residents-and-guests` (a resident and someone else), `sitter` (a house-sitting is on and no resident is home — the sitter needs no phone), or `visitors-only` (someone is there while every resident is away). Only phones count, so a resident without a phone is never seen. Subscribe to `vaier/device/+/name` once to find the id of the device you want; the id never changes, even when you rename it. A change reaches the broker within 30 seconds of Vaier noticing it, so a phone on a house network goes `OFF` only after its 15 minutes away, and a joined device's old topics are cleared.
 
+**Two devices on one address.** When two devices at a house both hold the same address, only one of them answers there — a server can vanish behind a TV box that took its address. **Needs you** names them both; give one of them another address on the house's router (in the Deco app, reserve the server's address for it), then restart the other one's network.
+
 Caveats:
 - Only a relay Vaier can sign in to is asked, and only for a network no wider than a `/22`. The guest Wi-Fi needs the Deco password.
 - A device with no personal name in the Deco and no Vaier app, that changes its address, shows up as a new device — and a new message — and can only be joined by hand.
