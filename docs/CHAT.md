@@ -82,6 +82,10 @@ Chat keeps a **memory** of short facts: how the fleet is built (which machine do
 
 Chat's **Spend** tab shows this month's cost by Vaier's own count, at list price. Anthropic's invoice wins if they disagree.
 
+## Lending the tools to another assistant
+
+Under **Settings → Tool server**, **Turn on** makes a token, shown once. An assistant can then use Chat's fleet reads over MCP: on a machine in your fleet at `http://10.13.13.1:8090/mcp`, or on a house's LAN at its gateway's LAN address, `http://<gateway>:8090/mcp`. A gateway opens that door when its setup is run again. It sends the token as `Authorization: Bearer …` and names the person it speaks for in `X-Vaier-Person` (their id under **People**). Vaier answers only when that person is an admin. **New token** shuts out the old one, and **Turn off** shuts everyone out.
+
 ## The conversation
 
 The conversation is kept per operator, so it's still there next time you sign in. **New conversation**, at the top of the **Conversation** tab, forgets it for good once you type *forget* to confirm; memories and errands stay. Past 40 turns, older ones are shortened into "Earlier, in brief: …".

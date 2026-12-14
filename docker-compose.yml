@@ -56,6 +56,9 @@ configs:
           # carries MQTT on to it.
           iptables -t nat -C PREROUTING -i wg0 -d 10.13.13.1 -p tcp --dport 1883 -j DNAT --to-destination 172.20.0.83:1883 2>/dev/null || \
             iptables -t nat -A PREROUTING -i wg0 -d 10.13.13.1 -p tcp --dport 1883 -j DNAT --to-destination 172.20.0.83:1883
+          # And the tool server, at the tunnel door: a LAN server may already use 172.20.0.0/16 for its own Docker.
+          iptables -t nat -C PREROUTING -i wg0 -d 10.13.13.1 -p tcp --dport 8090 -j DNAT --to-destination 172.20.0.251:8090 2>/dev/null || \
+            iptables -t nat -A PREROUTING -i wg0 -d 10.13.13.1 -p tcp --dport 8090 -j DNAT --to-destination 172.20.0.251:8090
           # VPN -> the stack's own bridge: a peer reaches Pi-hole, Traefik (incl. the tunnel door) and the broker only.
           # Vaier, docker-proxy and Traefik's API trust the bridge and carry no auth of their own.
           # Refilled whenever its last rule is not this version's marked DROP, so an edited rule set reaches a
@@ -249,7 +252,7 @@ services:
       - INTERNAL_SUBNET=10.13.13.0
       - ALLOWEDIPS=0.0.0.0/0
     labels:
-      - vaier.rules-digest=7804ccae2f35
+      - vaier.rules-digest=ff28186bfbd9
       - vaier.peers-digest=d73169d48c03
     configs:
       - source: wireguard_tunnel_rules
@@ -1106,9 +1109,10 @@ services:
       - traefik.http.middlewares.vaier-enrolment-ratelimit.ratelimit.average=10
       - traefik.http.middlewares.vaier-enrolment-ratelimit.ratelimit.period=1m
       - traefik.http.middlewares.vaier-enrolment-ratelimit.ratelimit.burst=5
-      # Hello and goodbye, on the tunnel door only. Every peer reaches it from WireGuard's one address, so
-      # the bucket is shared and generous; the proof in the body is what says who is talking.
-      - traefik.http.routers.vaier-tunnel.rule=Method(`POST`) && (Path(`/vpn/peers/hello`) || Path(`/vpn/peers/goodbye`))
+      # Hello, goodbye and Boswell's tool server, on the tunnel door only. Every peer reaches it from WireGuard's
+      # one address, so the bucket is shared and generous; the proof in the body, or Boswell's bearer token, is
+      # what says who is talking.
+      - traefik.http.routers.vaier-tunnel.rule=Method(`POST`) && (Path(`/vpn/peers/hello`) || Path(`/vpn/peers/goodbye`) || Path(`/mcp`))
       - traefik.http.routers.vaier-tunnel.entrypoints=tunnel
       - traefik.http.routers.vaier-tunnel.service=vaier
       - traefik.http.routers.vaier-tunnel.middlewares=crowdsec-bouncer@file,vaier-tunnel-ratelimit
