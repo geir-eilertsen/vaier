@@ -10,9 +10,9 @@ The Explorer, at `/explorer.html`, is one address space for the whole fleet. Eve
 
 Your Vaier's address takes an admin to the **Fleet** and everyone else to the **Launchpad**, the page of tiles at `/launchpad.html`.
 
-- The **navigation bar** holds **Fleet**, **Launchpad**, **Chat** (while an Anthropic key is stored), **Security**, **People** and **Settings**, with the current one marked. It sits in the topbar, as icons only on a phone. Admins see it on the Launchpad too; nobody else does.
+- The **navigation bar** holds **Fleet**, **Launchpad**, **Security**, **People** and **Settings**, with the current one marked. It sits in the topbar, as icons only on a phone. Admins see it on the Launchpad too; nobody else does.
 - Your avatar, at the topbar's right end, holds **Concepts** (the in-app glossary) and **Sign out**.
-- **Settings** holds what you set up once: backup hour, survival kit, mail, Chat's key, default disk threshold and **Credentials** (fleet credentials and each house's Deco password). Each is one line with **Change**. Trouble is never shown here; it goes in **Needs you**.
+- **Settings** holds what you set up once: backup hour, survival kit, mail, the tool server, default disk threshold and **Credentials** (fleet credentials and each house's Deco password). Each is one line with **Change**. Trouble is never shown here; it goes in **Needs you**.
 
 ---
 
@@ -75,7 +75,7 @@ A healthy **machine card** says almost nothing: what the machine is and your des
 
 A machine Vaier hasn't read yet shows no disk mark. That is not a claim the disk has room.
 
-People, Security, Chat and Settings live in the **navigation bar**, not in the fleet. See [Access management](AUTH.md#access-management) for People.
+People, Security and Settings live in the **navigation bar**, not in the fleet. See [Access management](AUTH.md#access-management) for People.
 
 ![The fleet's Map: one marker per site, each joined to the Vaier server by its tunnel](vaier-map.png)
 
@@ -210,13 +210,13 @@ Ctrl/Cmd+C and Ctrl/Cmd+V work as usual. Dragging always selects text, even in v
 
 Store the one SSH login Vaier uses for each machine, a password or a private key, from the machine's page. Secrets are encrypted and never shown back.
 
-**SSH access** turns SSH on or off per machine; off means Vaier never signs in there: Shell, Files and Storage are hidden, and Marvin, backups and fleet credentials leave it alone. A printer, camera, smart device or phone has no shell, so Vaier doesn't offer SSH for one at all; if Vaier guessed the kind wrong, change what it is first. Turning it off ends Vaier's shells on that machine, so any shell window open on it closes, within about ten seconds for one opened from the shell window. Machines where Vaier signs in as `root` are tagged. No key? **Generate keypair**: where Vaier already signs in as that same user, it puts the new key in `~/.ssh/authorized_keys` itself, checks it can sign in with it, and only then switches over, so nothing goes dark. Generating again removes the key Vaier made before. Over a password login it does this only where that user needs no password for root, since OS updates need it otherwise. When Vaier can't do it itself, it says why, and after you confirm it shows the line to add to `authorized_keys` yourself.
+**SSH access** turns SSH on or off per machine; off means Vaier never signs in there: Shell, Files and Storage are hidden, and the tool server, backups and fleet credentials leave it alone. A printer, camera, smart device or phone has no shell, so Vaier doesn't offer SSH for one at all; if Vaier guessed the kind wrong, change what it is first. Turning it off ends Vaier's shells on that machine, so any shell window open on it closes, within about ten seconds for one opened from the shell window. Machines where Vaier signs in as `root` are tagged. No key? **Generate keypair**: where Vaier already signs in as that same user, it puts the new key in `~/.ssh/authorized_keys` itself, checks it can sign in with it, and only then switches over, so nothing goes dark. Generating again removes the key Vaier made before. Over a password login it does this only where that user needs no password for root, since OS updates need it otherwise. When Vaier can't do it itself, it says why, and after you confirm it shows the line to add to `authorized_keys` yourself.
 
 ### OS updates
 
 Every five minutes Vaier counts the updates an install would put on apt machines; ones Ubuntu is still holding back for a staged rollout wait until it offers them. A machine with updates says so — "2 security updates waiting · 5 in all" — with **Install OS updates**, and **See the updates** beneath it lists each package and the version it would move to, security first. Security updates also show in **Needs you**. When a machine's package lists are a day old and Vaier has root there (as for **Install OS updates**), it refreshes them itself, at most once a day; otherwise a machine that stops refreshing them says "Has not checked for updates in 3 days".
 
-**Install OS updates** upgrades as root after a confirm (apt or dnf). It removes nothing and **never reboots**; the result says when a reboot is due. Root comes from a root login or `sudo`. A machine without root, or without apt or dnf (a Synology), is refused with the reason. A failure is mailed to the admins. Marvin can propose this too; see [Chat](CHAT.md#acting-with-your-click).
+**Install OS updates** upgrades as root after a confirm (apt or dnf). It removes nothing and **never reboots**; the result says when a reboot is due. Root comes from a root login or `sudo`. A machine without root, or without apt or dnf (a Synology), is refused with the reason. A failure is mailed to the admins.
 
 ---
 

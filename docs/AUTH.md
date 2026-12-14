@@ -85,7 +85,7 @@ Some services keep a login of their own behind social login — openHAB's API, s
 
 - **Shared** — for everyone without their own; all of them are one user to the service.
 - **Personal** — for one person, so the service can tell them apart.
-- **Marvin's** — pick **Marvin** in the same list. Only for Marvin's calls, never handed to a browser. Without it, Marvin cannot use the service at all; writes always wait for your yes (see [Chat](CHAT.md#a-published-services-own-api)).
+- **The tool server's** — pick **Tool server** in the same list. Only for the [tool server](ADVANCED.md#tool-server)'s reads, never handed to a browser. Without it, the tool server cannot read the service at all.
 
 **openHAB** needs **Settings → API Security → Allow Basic Authentication**. If signing in loops, check the username and password.
 

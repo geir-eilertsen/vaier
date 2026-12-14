@@ -4,7 +4,7 @@ Back to [README](../README.md).
 
 Configuration and workflows beyond the basic Quick Start. If you're just getting started, the README is enough.
 
-![Settings: backups, the survival kit, mail, Chat, disk alerts and fleet credentials](vaier-settings.jpg)
+![Settings: backups, the survival kit, mail, disk alerts and fleet credentials](vaier-settings.jpg)
 
 ---
 
@@ -105,3 +105,12 @@ A *LAN server* is any machine that isn't itself a VPN peer — a NAS, a printer,
 4. With Docker on, its containers appear under **Ready to publish**. For a native service, open the machine's services and use **Publish a service by hand**: enter port, subdomain and protocol. No DNS step.
 
 > **Limitation:** the "Vaier server's own subnet" path doesn't yet let *split-tunnel server peers* reach that subnet. Full-tunnel mobile and Windows clients already can.
+
+## Tool server
+
+Vaier can lend its fleet reads to an assistant of your own over MCP. Under **Settings → Tool server**, **Turn on** makes a token, shown once. The assistant then asks at `http://10.13.13.1:8090/mcp` from a machine in your fleet, or at a house gateway's LAN address, `http://<gateway>:8090/mcp`, from that house's LAN. A gateway opens that door when its setup is run again. It sends the token as `Authorization: Bearer …` and names the person it speaks for in `X-Vaier-Person` (their id under **People**). Vaier answers only when that person is an admin. **New token** shuts out the old one, and **Turn off** shuts everyone out.
+
+What it can read: the machines and whether they are connected, phones waiting to join, published services and whether they answer, backups and their last run, disks, containers wanting an update, and who is blocked at the edge. Nothing it reads carries a key, a credential or a token, and nothing it does changes anything.
+
+- **A read-only command on a machine.** One command over SSH, as Vaier's login user, without sudo. Only commands that look are allowed (`ls`, `cat`, `df`, `apt list --upgradable`, `docker ps`, `journalctl`, `wg show` and the like). Chaining, redirects, unquoted wildcards, recursive greps, name lookups and anything naming or printing a secret are refused.
+- **A published service's own API.** One GET of a path inside a service Vaier publishes, such as openHAB's `/rest/items/PoolPump/state`. It needs the tool server's [own login](AUTH.md#service-credentials) on that service; give that account only the rights you want read. Some services change things on a GET (OpenSprinkler switches a station on with one): tick **Reading can change things here — the tool server never reads it** on the service's page, under **Sign people in for it**. Streams and HTTPS backends with a self-signed certificate can't be read.
