@@ -24,6 +24,7 @@
 | **Map & Topology** | Your sites, tunnels and known Wi-Fi spots on a map, or as one picture. Nobody is tracked. → [Explorer](docs/EXPLORER.md#topology) |
 | **Phone positions** | The Vaier app tells Vaier's built-in MQTT broker where your phone is, only when it moves or changes Wi-Fi. → [Networking](docs/NETWORKING.md#phone-positions) |
 | **Web terminal** | A persistent SSH shell to any machine in the browser, still there while Vaier itself is down; credentials stay on the server. → [Explorer](docs/EXPLORER.md#web-terminal) |
+| **Claude Code list** | Every folder where you used Claude Code, on any machine, with **Continue here** to pick the conversation up again. → [Explorer](docs/EXPLORER.md#claude-code) |
 | **Backups** | Pick a backup server, then tick what matters and press **Back up**; archives stay readable even without Vaier. → [Backup](docs/BACKUP.md) |
 | **Alerts** | Disk forecasts, stopped containers, failing certificates, image and OS updates — sent to the Vaier app on your phone or PC only when something is wrong, and an optional outside ping for when Vaier itself stops. → [Monitoring](docs/MONITORING.md) |
 | **Tool server** | Lend your fleet's reads to your own assistant over MCP, read-only and only for an admin. → [Advanced](docs/ADVANCED.md#tool-server) |

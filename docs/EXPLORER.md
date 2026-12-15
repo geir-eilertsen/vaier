@@ -204,6 +204,14 @@ Credentials stay on the server. If a machine's SSH key changes, Vaier refuses to
 
 Ctrl/Cmd+C and Ctrl/Cmd+V work as usual. Dragging always selects text, even in vim, htop or Claude Code. The mouse wheel scrolls back through the output, or inside an app that scrolls itself, such as Claude Code; press **q** to leave the history and type again. **Shift+PageUp / Shift+PageDown** always scrolls the terminal's own history.
 
+## Claude Code
+
+**Claude Code** in the navigation bar lists every folder on every machine where Claude Code has been used, newest first: the repo (owner/name for a GitHub checkout, otherwise the folder's name), the machine, the folder and when it was last used. The search box narrows it by any of them.
+
+**Continue here** opens a shell window on that machine with Claude Code resuming its last conversation in that folder (`claude --continue`). If a Vaier shell there is already running Claude Code in that folder, it brings that one back; otherwise it opens a new tmux window in your most recent Vaier shell on the machine, or a new shell. On a machine without tmux the line is typed for you to run with Enter.
+
+Vaier reads the list on its rounds of the fleet, about every half hour, from machines it holds a login for; it reads only which folders were used and when, never what was said. A machine it cannot reach keeps the folders it last showed.
+
 ---
 
 ## Host credentials
