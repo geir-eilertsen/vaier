@@ -29,6 +29,7 @@ The top of the **Fleet** answers "is anything wrong?". **Needs you** is one list
 - a backup that went wrong (**Open its backup**, **Get this machine ready**, or **Back up as root**);
 - a disk past or near its threshold (**Open its disk**);
 - security updates waiting (**Install OS updates**);
+- a machine that needs a reboot for its updates to take effect;
 - a published website nothing answers behind, its machine up (**Unpublish**);
 - [reverse proxy config](MONITORING.md#reverse-proxy-audit) entries no route can reach (**See which**);
 - up to three suggestions of what to do next;
@@ -224,7 +225,7 @@ Store the one SSH login Vaier uses for each machine, a password or a private key
 
 Every five minutes Vaier counts the updates an install would put on apt machines; ones Ubuntu is still holding back for a staged rollout wait until it offers them. A machine with updates says so — "2 security updates waiting · 5 in all" — with **Install OS updates**, and **See the updates** beneath it lists each package and the version it would move to, security first. Security updates also show in **Needs you**. When a machine's package lists are a day old and Vaier has root there (as for **Install OS updates**), it refreshes them itself, at most once a day; otherwise a machine that stops refreshing them says "Has not checked for updates in 3 days".
 
-**Install OS updates** upgrades as root after a confirm (apt or dnf). It removes nothing and **never reboots**; the result says when a reboot is due. Root comes from a root login or `sudo`. A machine without root, or without apt or dnf (a Synology), is refused with the reason. A failure is mailed to the admins.
+**Install OS updates** upgrades as root after a confirm (apt or dnf). It removes nothing and **never reboots**. A machine whose updates wait on a reboot, however they were installed, shows in **Needs you** until it restarts. Root comes from a root login or `sudo`. A machine without root, or without apt or dnf (a Synology), is refused with the reason. A failure is mailed to the admins.
 
 ---
 
